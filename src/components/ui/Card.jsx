@@ -1,8 +1,13 @@
 import React from 'react';
 
-export function Card({ children, className = '', ...props }) {
+export function Card({ children, className = '', interactive = false, ...props }) {
   return (
-    <div className={`bg-white rounded-xl shadow-md border border-slate-100 overflow-hidden ${className}`} {...props}>
+    <div
+      className={`bg-surface rounded-xl border border-border shadow-sm overflow-hidden ${
+        interactive ? 'card-interactive cursor-pointer' : ''
+      } ${className}`}
+      {...props}
+    >
       {children}
     </div>
   );
@@ -10,7 +15,7 @@ export function Card({ children, className = '', ...props }) {
 
 export function CardHeader({ children, className = '', ...props }) {
   return (
-    <div className={`px-6 py-4 border-b border-slate-100 ${className}`} {...props}>
+    <div className={`px-5 py-4 border-b border-border ${className}`} {...props}>
       {children}
     </div>
   );
@@ -18,7 +23,7 @@ export function CardHeader({ children, className = '', ...props }) {
 
 export function CardBody({ children, className = '', ...props }) {
   return (
-    <div className={`p-6 ${className}`} {...props}>
+    <div className={`p-5 ${className}`} {...props}>
       {children}
     </div>
   );
@@ -26,7 +31,7 @@ export function CardBody({ children, className = '', ...props }) {
 
 export function CardFooter({ children, className = '', ...props }) {
   return (
-    <div className={`px-6 py-4 bg-slate-50 border-t border-slate-100 ${className}`} {...props}>
+    <div className={`px-5 py-4 bg-surface-muted border-t border-border ${className}`} {...props}>
       {children}
     </div>
   );

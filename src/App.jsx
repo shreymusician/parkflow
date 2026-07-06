@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
+import { ThemeProvider } from './contexts/ThemeContext';
 
 import Landing from './pages/Landing';
 import Login from './pages/Login';
@@ -20,13 +21,16 @@ import CompleteProfile from './pages/CompleteProfile';
 import Profile from './pages/Profile';
 import ProtectedRoute from './routes/ProtectedRoute';
 import { SocketProvider } from './contexts/SocketContext';
+import { NotificationsProvider } from './contexts/NotificationsContext';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
 function App() {
   return (
+    <ThemeProvider>
     <AuthProvider>
       <SocketProvider>
+        <NotificationsProvider>
         <Router>
           <Routes>
             {/* Public Routes */}
@@ -64,17 +68,12 @@ function App() {
           pauseOnFocusLoss
           draggable
           pauseOnHover
-          theme="light"
-          toastStyle={{
-            borderRadius: '14px',
-            fontFamily: 'Inter, sans-serif',
-            fontSize: '14px',
-            boxShadow: '0 20px 40px rgba(0,0,0,0.12)',
-            border: '1px solid rgba(226,232,240,0.8)',
-          }}
+          theme="colored"
         />
+        </NotificationsProvider>
       </SocketProvider>
     </AuthProvider>
+    </ThemeProvider>
   );
 }
 
